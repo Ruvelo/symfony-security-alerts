@@ -11,16 +11,15 @@ Thanks for helping! Wrong matches, docs fixes and features are all welcome.
 
 ## Setup
 
-You need PHP 8.2+ and Composer. Until `ruvelo/security-advisories` is on Packagist, point Composer at it. Either way, `composer.json` is never changed:
+You need PHP 8.2+ and Composer:
 
 ```bash
 git clone https://github.com/<you>/symfony-security-alerts && cd symfony-security-alerts
-dev/local-composer.sh ~/path/to/security-advisories   # a local checkout...
-export COMPOSER=composer.local.json
-# ...or, without a checkout: composer config repositories.core vcs https://github.com/Ruvelo/security-advisories
 composer install
 composer check
 ```
+
+To work on the bundle and a local checkout of `ruvelo/security-advisories` together, without changing `composer.json`: `dev/local-composer.sh ~/path/to/security-advisories`, then `export COMPOSER=composer.local.json`.
 
 `composer check` runs exactly what CI runs:
 
