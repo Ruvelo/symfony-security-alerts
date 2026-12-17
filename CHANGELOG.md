@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Symfony 8 support (`^6.4 || ^7.0 || ^8.0` for every `symfony/*` requirement). Symfony 8 needs PHP 8.4.
+
 ## [1.1.0] - 2026-10-13
 
 Backwards compatible: nothing in the 1.0 public API changed, and a 1.0 state store is read as it is. Requires `ruvelo/security-advisories` ^1.1.

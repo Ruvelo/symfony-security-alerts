@@ -16,7 +16,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Bundle\FrameworkBundle\Test\MailerAssertionsTrait;
 use Symfony\Bundle\FrameworkBundle\Test\NotificationAssertionsTrait;
 use Symfony\Component\Console\Tester\ApplicationTester;
-use Symfony\Component\EventDispatcher\EventDispatcher;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpKernel\KernelInterface;
 
@@ -71,12 +71,13 @@ abstract class BundleTestCase extends KernelTestCase
         // The recorded fixtures are the public feeds' answers; the Valtry path has its own tests.
         $alerts += ['source' => 'public', 'valtry_url' => ValtryFake::URL, 'project_dir' => $this->project, 'cache_pool' => null, 'notify' => ['recipients' => ['ops@example.com'], 'from' => 'alerts@example.com', 'app_name' => 'Halyard']];
         $alerts['state'] = ($alerts['state'] ?? []) + ['directory' => $this->project.'/state'];
-        $framework += ['mailer' => ['dsn' => 'null://null']];
+        // Symfony 8.2 enables Notifier whenever it is installed (here, as a dev dependency); the tests that want it say so.
+        $framework += ['mailer' => ['dsn' => 'null://null'], 'notifier' => ['enabled' => false]];
 
         self::bootKernel(['alerts' => $alerts, 'framework' => $framework, 'bundles' => $bundles, 'variant' => bin2hex(random_bytes(4))]);
 
         $dispatcher = self::getContainer()->get('event_dispatcher');
-        \assert($dispatcher instanceof EventDispatcher);
+        \assert($dispatcher instanceof EventDispatcherInterface);
         foreach ([VulnerabilityFoundEvent::class, VulnerabilityExploitedEvent::class, VulnerabilityResolvedEvent::class] as $event) {
             $dispatcher->addListener($event, function (object $e): void {
                 $this->events[$e::class][] = $e;

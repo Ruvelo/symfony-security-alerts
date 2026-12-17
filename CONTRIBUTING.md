@@ -11,16 +11,15 @@ Thanks for helping! Wrong matches, docs fixes and features are all welcome.
 
 ## Setup
 
-You need PHP 8.2+ and Composer. Until `ruvelo/security-advisories` is on Packagist, point Composer at it. Either way, `composer.json` is never changed:
+You need PHP 8.2+ and Composer:
 
 ```bash
 git clone https://github.com/<you>/symfony-security-alerts && cd symfony-security-alerts
-dev/local-composer.sh ~/path/to/security-advisories   # a local checkout...
-export COMPOSER=composer.local.json
-# ...or, without a checkout: composer config repositories.core vcs https://github.com/Ruvelo/security-advisories
 composer install
 composer check
 ```
+
+To work on the bundle and a local checkout of `ruvelo/security-advisories` together, without changing `composer.json`: `dev/local-composer.sh ~/path/to/security-advisories`, then `export COMPOSER=composer.local.json`.
 
 `composer check` runs exactly what CI runs:
 
@@ -32,7 +31,7 @@ composer check
 | `composer analyse` | Static analysis (PHPStan level 8, with phpstan-symfony) |
 | `composer demo` | Render the README previews into `build/`; `demo/screenshots.sh` makes `art/` |
 
-CI runs PHP 8.2 to 8.4 on Symfony 6.4 and 7.x, lowest and latest dependencies. To try 6.4 locally, change the `symfony/*` constraints in a copy of `composer.json` to `6.4.*`.
+CI runs PHP 8.2 to 8.4 on Symfony 6.4 and 7.x, and PHP 8.4 on Symfony 8.x, lowest and latest dependencies. To try 6.4 locally, change the `symfony/*` constraints in a copy of `composer.json` to `6.4.*`.
 
 ## The tests
 

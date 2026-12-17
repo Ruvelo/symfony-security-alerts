@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/Ruvelo/symfony-security-alerts/actions/workflows/tests.yml"><img src="https://github.com/Ruvelo/symfony-security-alerts/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
-  <img src="https://img.shields.io/badge/Symfony-6.4%20%7C%207.x-3d4eff" alt="Symfony 6.4 | 7.x">
+  <img src="https://img.shields.io/badge/Symfony-6.4%20%7C%207.x%20%7C%208.x-3d4eff" alt="Symfony 6.4 | 7.x | 8.x">
   <img src="https://img.shields.io/badge/PHP-8.2%2B-3d4eff" alt="PHP 8.2+">
   <img src="https://img.shields.io/badge/PHPStan-level%208-3d4eff" alt="PHPStan level 8">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3d4eff" alt="MIT license"></a>
@@ -43,7 +43,7 @@ Watching many sites? [Valtry](https://valtry.co.uk/?utm_source=ruvelo&utm_medium
 ## Requirements
 
 - PHP 8.2+
-- Symfony 6.4 or 7.x (FrameworkBundle, HttpClient, Cache, Console)
+- Symfony 6.4, 7.x or 8.x (FrameworkBundle, HttpClient, Cache, Console); 8.x needs PHP 8.4
 - Optional: `symfony/notifier` or `symfony/mailer` to send alerts, `symfony/scheduler` (with `symfony/messenger`) to schedule them, `symfony/web-profiler-bundle` for the panel, `doctrine/dbal` to keep state in a table
 
 ## Installation and the Flex recipe

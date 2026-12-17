@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
-# Until ruvelo/security-advisories is on Packagist, develop against a local
-# checkout without touching composer.json:
+# Develop against a local checkout of ruvelo/security-advisories without
+# touching composer.json:
 #
 #   dev/local-composer.sh ~/projects/security-advisories
 #   export COMPOSER=composer.local.json
 #   composer update && composer check
 #
-# composer.local.json and composer.local.lock are git-ignored. CI does the same
-# thing with a VCS repository: composer config repositories.core vcs <url>
+# composer.local.json and composer.local.lock are git-ignored.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
