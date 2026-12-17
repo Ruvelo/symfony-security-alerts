@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-17
+
 ### Added
 
 - Symfony 8 support (`^6.4 || ^7.0 || ^8.0` for every `symfony/*` requirement). Symfony 8 needs PHP 8.4.
@@ -46,6 +48,7 @@ First release: the Symfony adapter for [`ruvelo/security-advisories`](https://gi
 - A Security alerts panel in the Web Profiler (dev).
 - The `security_alerts:` config tree: `enabled`, `include_dev`, `project_dir`, `cache_pool`, `cache_ttl`, `http`, `state`, `notify` and `schedule`.
 
-[Unreleased]: https://github.com/Ruvelo/symfony-security-alerts/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Ruvelo/symfony-security-alerts/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Ruvelo/symfony-security-alerts/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Ruvelo/symfony-security-alerts/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Ruvelo/symfony-security-alerts/releases/tag/v1.0.0
