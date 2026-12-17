@@ -32,7 +32,7 @@ composer check
 | `composer analyse` | Static analysis (PHPStan level 8, with phpstan-symfony) |
 | `composer demo` | Render the README previews into `build/`; `demo/screenshots.sh` makes `art/` |
 
-CI runs PHP 8.2 to 8.4 on Symfony 6.4 and 7.x, lowest and latest dependencies. To try 6.4 locally, change the `symfony/*` constraints in a copy of `composer.json` to `6.4.*`.
+CI runs PHP 8.2 to 8.4 on Symfony 6.4 and 7.x, and PHP 8.4 on Symfony 8.x, lowest and latest dependencies. To try 6.4 locally, change the `symfony/*` constraints in a copy of `composer.json` to `6.4.*`.
 
 ## The tests
 
