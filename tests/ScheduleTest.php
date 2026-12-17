@@ -74,7 +74,8 @@ final class ScheduleTest extends BundleTestCase
 
     public function testWithoutMessengerNothingIsRegisteredAndNothingBreaks(): void
     {
-        $this->boot();
+        // Symfony 8.2 enables Messenger and Scheduler whenever they are installed (here, as dev dependencies).
+        $this->boot([], ['messenger' => ['enabled' => false], 'scheduler' => ['enabled' => false]]);
 
         self::assertFalse(self::getContainer()->has('security_alerts.schedule'));
     }
